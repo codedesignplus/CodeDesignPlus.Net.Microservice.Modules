@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Modules.Application.Module.Commands.DeleteModule;
 
-public class DeleteModuleCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<DeleteModuleCommand>
+public class DeleteModuleCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<DeleteModuleCommand>
 {
-    public async Task Handle(DeleteModuleCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(DeleteModuleCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -17,5 +17,7 @@ public class DeleteModuleCommandHandler(IModuleRepository repository, IPubSub pu
         await pubsub.PublishAsync(aggregate.GetAndClearEvents(), cancellationToken);
 
         await cacheManager.RemoveAsync(aggregate.Id.ToString());
+
+        return Unit.Value;
     }
 }

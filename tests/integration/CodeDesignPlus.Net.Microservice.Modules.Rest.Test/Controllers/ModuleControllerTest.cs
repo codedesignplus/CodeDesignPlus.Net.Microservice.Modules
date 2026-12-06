@@ -1,17 +1,11 @@
 using System;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using Microsoft.VisualStudio.TestPlatform.TestHost;
-using NodaTime.Serialization.SystemTextJson;
 
 namespace CodeDesignPlus.Net.Microservice.Modules.Rest.Test.Controllers;
 
 public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Program>>
 {
-    private readonly System.Text.Json.JsonSerializerOptions options = new System.Text.Json.JsonSerializerOptions()
-    {
-        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
-    }.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
-
     private readonly ServiceDto service = new()
     {
         Id = Guid.NewGuid(),
@@ -32,6 +26,13 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The broker container may still be booting when the first request resolves the connection.
+            // Widest window the options allow: 10 attempts, 5 seconds apart.
+            x.Add("RabbitMQ:MaxRetry", "10");
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
@@ -47,7 +48,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var modules = System.Text.Json.JsonSerializer.Deserialize<Pagination<ModuleDto>>(json, this.options);
+        var modules = JsonSerializer.Deserialize<Pagination<ModuleDto>>(json);
 
         Assert.NotNull(modules);
         Assert.NotEmpty(modules.Data);
@@ -66,7 +67,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
 
         var json = await response.Content.ReadAsStringAsync();
 
-        var module = System.Text.Json.JsonSerializer.Deserialize<ModuleDto>(json, this.options);
+        var module = JsonSerializer.Deserialize<ModuleDto>(json);
 
         Assert.NotNull(module);
         Assert.Equal(moduleCreated.Id, module.Id);
@@ -91,7 +92,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
             Services = [service]
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, this.options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -126,7 +127,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
             Services = [service]
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, this.options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -170,7 +171,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
             Services = [service]
         };
 
-        var json = System.Text.Json.JsonSerializer.Serialize(data, this.options);
+        var json = JsonSerializer.Serialize(data);
 
         var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -185,7 +186,7 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
 
         var json = await response.Content.ReadAsStringAsync();
 
-        return System.Text.Json.JsonSerializer.Deserialize<ModuleDto>(json, this.options)!;
+        return JsonSerializer.Deserialize<ModuleDto>(json)!;
     }
 
     private async Task<HttpResponseMessage> RequestAsync(string uri, HttpContent? content, HttpMethod method)

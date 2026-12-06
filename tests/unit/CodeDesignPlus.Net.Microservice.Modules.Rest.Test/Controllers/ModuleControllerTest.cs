@@ -8,7 +8,7 @@ using CodeDesignPlus.Net.Microservice.Modules.Application.Module.Commands.Update
 using CodeDesignPlus.Net.Microservice.Modules.Application.Module.Queries.GetAllModule;
 using CodeDesignPlus.Net.Microservice.Modules.Application.Module.Queries.GetModuleById;
 using CodeDesignPlus.Net.Microservice.Modules.Rest.Controllers;
-using MediatR;
+using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using CodeDesignPlus.Net.Security.Abstractions;

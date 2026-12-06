@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Modules.Application.Module.Commands.RemoveService;
 
-public class RemoveServiceCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<RemoveServiceCommand>
+public class RemoveServiceCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<RemoveServiceCommand>
 {
-    public async Task Handle(RemoveServiceCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(RemoveServiceCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -17,5 +17,7 @@ public class RemoveServiceCommandHandler(IModuleRepository repository, IPubSub p
         await pubsub.PublishAsync(module.GetAndClearEvents(), cancellationToken);
 
         await cacheManager.SetAsync(module.Id.ToString(), module);
+
+        return Unit.Value;
     }
 }

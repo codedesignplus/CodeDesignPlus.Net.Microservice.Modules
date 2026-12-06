@@ -9,7 +9,7 @@ global using CodeDesignPlus.Net.Security.Extensions;
 global using CodeDesignPlus.Net.Security.Abstractions;
 global using Mapster;
 global using MapsterMapper;
-global using MediatR;
+global using Mediator;
 global using Microsoft.AspNetCore.Mvc;
 global using C = CodeDesignPlus.Net.Core.Abstractions.Models.Criteria;
 global using CodeDesignPlus.Net.Serializers;

@@ -1,8 +1,8 @@
 namespace CodeDesignPlus.Net.Microservice.Modules.Application.Module.Queries.GetModuleById;
 
-public class GetModuleByIdQueryHandler(IModuleRepository repository, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<GetModuleByIdQuery, ModuleDto>
+public class GetModuleByIdQueryHandler(IModuleRepository repository, IMapper mapper, ICacheManager cacheManager) : IQueryHandler<GetModuleByIdQuery, ModuleDto>
 {
-    public async Task<ModuleDto> Handle(GetModuleByIdQuery request, CancellationToken cancellationToken)
+    public async ValueTask<ModuleDto> Handle(GetModuleByIdQuery request, CancellationToken cancellationToken)
     {
         
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
