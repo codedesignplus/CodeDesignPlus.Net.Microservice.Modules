@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using CodeDesignPlus.Net.Core.Abstractions.Models.Pager;
 using CodeDesignPlus.Net.Microservice.Modules.Application.Module.DataTransferObjects;
 
@@ -12,6 +13,7 @@ namespace CodeDesignPlus.Net.Microservice.Modules.Rest.Controllers;
 /// <param name="user">User context for the current request.</param>
 [Route("api/[controller]")]
 [ApiController]
+[Description("Módulos")]
 public class ModuleController(IMediator mediator, IMapper mapper, IUserContext user) : ControllerBase
 {
     /// <summary>
@@ -25,6 +27,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A page of modules.</returns>
     [HttpGet]
+    [Description("Consultar los módulos")]
     [ProducesResponseType<Pagination<ModuleDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetModules([FromQuery] C.Criteria criteria, CancellationToken cancellationToken)
     {
@@ -42,6 +45,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The module.</returns>
     [HttpGet("{id}")]
+    [Description("Consultar un módulo por id")]
     [ProducesResponseType<ModuleDto>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetModuleById(Guid id, CancellationToken cancellationToken)
     {
@@ -60,6 +64,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The module was created.</returns>
     [HttpPost]
+    [Description("Crear un módulo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> CreateModule([FromBody] CreateModuleDto data, CancellationToken cancellationToken)
     {
@@ -80,6 +85,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The module was updated.</returns>
     [HttpPut("{id}")]
+    [Description("Actualizar un módulo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> UpdateModule(Guid id, [FromBody] UpdateModuleDto data, CancellationToken cancellationToken)
     {
@@ -96,6 +102,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The module was deleted.</returns>
     [HttpDelete("{id}")]
+    [Description("Eliminar un módulo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteModule(Guid id, CancellationToken cancellationToken)
     {
@@ -114,6 +121,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The endpoint was added.</returns>
     [HttpPost("{id}/services")]
+    [Description("Agregar un endpoint a un módulo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> AddService(Guid id, [FromBody] AddServiceDto data, CancellationToken cancellationToken)
     {
@@ -131,6 +139,7 @@ public class ModuleController(IMediator mediator, IMapper mapper, IUserContext u
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The endpoint was removed.</returns>
     [HttpDelete("{id}/services/{serviceId}")]
+    [Description("Quitar un endpoint de un módulo")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> RemoveService(Guid id, Guid serviceId, CancellationToken cancellationToken)
     {
