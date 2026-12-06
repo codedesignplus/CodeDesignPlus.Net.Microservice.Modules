@@ -26,6 +26,13 @@ public class ModuleControllerTest : ServerBase<Program>, IClassFixture<Server<Pr
             x.Add("RabbitMQ:UserName", "guest");
             x.Add("RabbitMQ:Password", "guest");
             x.Add("Security:ValidAudiences:0", Guid.NewGuid().ToString());
+            x.Add("Security:ValidIssuer", "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0");
+            x.Add("ServiceBus:Enable", "false");
+            x.Add("RabbitMQ:Enable", "true");
+            // The broker container may still be booting when the first request resolves the connection.
+            // Widest window the options allow: 10 attempts, 5 seconds apart.
+            x.Add("RabbitMQ:MaxRetry", "10");
+            x.Add("RabbitMQ:RetryInterval", "5000");
         };
     }
 
