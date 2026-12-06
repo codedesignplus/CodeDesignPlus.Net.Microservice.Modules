@@ -2,9 +2,9 @@ using CodeDesignPlus.Net.Microservice.Modules.Domain.Entities;
 
 namespace CodeDesignPlus.Net.Microservice.Modules.Application.Module.Commands.UpdateModule;
 
-public class UpdateModuleCommandHandler(IModuleRepository repository, IPubSub pubsub, IMapper mapper, ICacheManager cacheManager) : IRequestHandler<UpdateModuleCommand>
+public class UpdateModuleCommandHandler(IModuleRepository repository, IPubSub pubsub, IMapper mapper, ICacheManager cacheManager) : ICommandHandler<UpdateModuleCommand>
 {
-    public async Task Handle(UpdateModuleCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(UpdateModuleCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -21,5 +21,7 @@ public class UpdateModuleCommandHandler(IModuleRepository repository, IPubSub pu
         await pubsub.PublishAsync(module.GetAndClearEvents(), cancellationToken);
 
         await cacheManager.SetAsync(module.Id.ToString(), module);
+
+        return Unit.Value;
     }
 }

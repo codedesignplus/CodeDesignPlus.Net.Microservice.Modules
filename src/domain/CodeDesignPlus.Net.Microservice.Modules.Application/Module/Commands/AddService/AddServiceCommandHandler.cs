@@ -2,9 +2,9 @@ using CodeDesignPlus.Net.Microservice.Modules.Domain.Entities;
 
 namespace CodeDesignPlus.Net.Microservice.Modules.Application.Module.Commands.AddService;
 
-public class AddServiceCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : IRequestHandler<AddServiceCommand>
+public class AddServiceCommandHandler(IModuleRepository repository, IPubSub pubsub, ICacheManager cacheManager) : ICommandHandler<AddServiceCommand>
 {
-    public async Task Handle(AddServiceCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Unit> Handle(AddServiceCommand request, CancellationToken cancellationToken)
     {
         ApplicationGuard.IsNull(request, Errors.InvalidRequest);
 
@@ -19,5 +19,7 @@ public class AddServiceCommandHandler(IModuleRepository repository, IPubSub pubs
         await pubsub.PublishAsync(module.GetAndClearEvents(), cancellationToken);
 
         await cacheManager.SetAsync(module.Id.ToString(), module);
+
+        return Unit.Value;
     }
 }
